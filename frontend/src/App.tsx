@@ -5,6 +5,10 @@ import CssBaseline from '@mui/material/CssBaseline';
 import AuthProvider, { useAuth } from './context/AuthContext';
 import Login from './components/Login';
 import Dashboard from './components/Dashboard';
+import UserManagement from './components/UserManagement';
+import ProjectManagement from './components/ProjectManagement';
+import TaskManagement from './components/TaskManagement';
+import { UserRole } from './types';
 
 const theme = createTheme({
   palette: {
@@ -18,11 +22,15 @@ const theme = createTheme({
   },
 });
 
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
+function ProtectedRoute({ children, allowedRoles }: { children: React.ReactNode, allowedRoles?: UserRole[] }) {
   const { user } = useAuth();
   
   if (!user) {
     return <Navigate to="/login" />;
+  }
+  
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    return <Navigate to="/dashboard" />;
   }
   
   return <>{children}</>;
@@ -38,6 +46,21 @@ function AppContent() {
         <Route path="/dashboard" element={
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        } />
+        <Route path="/users" element={
+          <ProtectedRoute allowedRoles={[UserRole.ADMIN]}>
+            <UserManagement />
+          </ProtectedRoute>
+        } />
+        <Route path="/projects" element={
+          <ProtectedRoute allowedRoles={[UserRole.ADMIN, UserRole.PROJECT_MANAGER]}>
+            <ProjectManagement />
+          </ProtectedRoute>
+        } />
+        <Route path="/tasks" element={
+          <ProtectedRoute>
+            <TaskManagement />
           </ProtectedRoute>
         } />
         <Route path="/" element={<Navigate to={user ? "/dashboard" : "/login"} />} />

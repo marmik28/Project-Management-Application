@@ -70,7 +70,7 @@ export default function Dashboard() {
                 <Typography variant="body2" color="text.secondary" paragraph>
                   Manage users and assign roles
                 </Typography>
-                <Button variant="contained" size="small">
+                <Button variant="contained" size="small" onClick={() => window.location.href = '/users'}>
                   Manage Users
                 </Button>
               </CardContent>
@@ -86,7 +86,7 @@ export default function Dashboard() {
                 <Typography variant="body2" color="text.secondary" paragraph>
                   Create and manage projects
                 </Typography>
-                <Button variant="contained" size="small">
+                <Button variant="contained" size="small" onClick={() => window.location.href = '/projects'}>
                   View Projects
                 </Button>
               </CardContent>
@@ -101,7 +101,7 @@ export default function Dashboard() {
               <Typography variant="body2" color="text.secondary" paragraph>
                 View and update your tasks
               </Typography>
-              <Button variant="contained" size="small">
+              <Button variant="contained" size="small" onClick={() => window.location.href = '/tasks'}>
                 View Tasks
               </Button>
             </CardContent>
