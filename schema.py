@@ -336,6 +336,15 @@ def resolve_delete_task(_, info, id):
 def resolve_user_created_at(user, info):
     return user.created_at.isoformat()
 
+@user_type.field("role")
+def resolve_user_role(user, info):
+    role_mapping = {
+        UserRole.ADMIN: 'ADMIN',
+        UserRole.PROJECT_MANAGER: 'PROJECT_MANAGER', 
+        UserRole.COORDINATOR: 'COORDINATOR'
+    }
+    return role_mapping.get(user.role, 'COORDINATOR')
+
 @project_type.field("owner")
 def resolve_project_owner(project, info):
     return project.owner
