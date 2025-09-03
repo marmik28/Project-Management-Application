@@ -310,7 +310,7 @@ export default function TaskManagement() {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Task Management - Kanban Board
           </Typography>
-          <Button color="inherit" onClick={() => window.history.back()}>
+          <Button color="inherit" onClick={() => window.location.href = '/dashboard'}>
             Back to Dashboard
           </Button>
           <Button color="inherit" onClick={logout}>

@@ -9,11 +9,13 @@ import {
   AppBar,
   Toolbar
 } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { UserRole } from '../types';
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const getRoleDisplayName = (role: UserRole) => {
     switch (role) {
@@ -70,7 +72,7 @@ export default function Dashboard() {
                 <Typography variant="body2" color="text.secondary" paragraph>
                   Manage users and assign roles
                 </Typography>
-                <Button variant="contained" size="small" onClick={() => window.location.href = '/users'}>
+                <Button variant="contained" size="small" onClick={() => navigate('/users')}>
                   Manage Users
                 </Button>
               </CardContent>
@@ -86,7 +88,7 @@ export default function Dashboard() {
                 <Typography variant="body2" color="text.secondary" paragraph>
                   Create and manage projects
                 </Typography>
-                <Button variant="contained" size="small" onClick={() => window.location.href = '/projects'}>
+                <Button variant="contained" size="small" onClick={() => navigate('/projects')}>
                   View Projects
                 </Button>
               </CardContent>
@@ -101,7 +103,7 @@ export default function Dashboard() {
               <Typography variant="body2" color="text.secondary" paragraph>
                 View and update your tasks
               </Typography>
-              <Button variant="contained" size="small" onClick={() => window.location.href = '/tasks'}>
+              <Button variant="contained" size="small" onClick={() => navigate('/tasks')}>
                 View Tasks
               </Button>
             </CardContent>

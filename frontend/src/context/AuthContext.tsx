@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { User } from '../types';
 
 interface AuthContextType {
@@ -12,7 +12,56 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  // Check for existing token on mount
+  useEffect(() => {
+    const token = localStorage.getItem('authToken');
+    if (token && !user) {
+      // Try to get user info from token or make a request to verify
+      fetchCurrentUser();
+    } else {
+      setLoading(false);
+    }
+  }, [user]);
+
+  const fetchCurrentUser = async () => {
+    try {
+      const response = await fetch('/graphql', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+        },
+        body: JSON.stringify({
+          query: `
+            query Me {
+              me {
+                id
+                email
+                username
+                role
+                createdAt
+              }
+            }
+          `
+        }),
+      });
+
+      const result = await response.json();
+      
+      if (result.data?.me) {
+        setUser(result.data.me);
+      } else {
+        localStorage.removeItem('authToken');
+      }
+    } catch (error) {
+      console.error('Failed to fetch current user:', error);
+      localStorage.removeItem('authToken');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const login = async (email: string, password: string): Promise<boolean> => {
     setLoading(true);
