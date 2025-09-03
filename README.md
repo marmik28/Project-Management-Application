@@ -2,32 +2,6 @@
 
 A comprehensive, full-stack project management application designed for modern teams. Built with React TypeScript frontend, Flask Python backend, GraphQL API, and PostgreSQL database.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
-![React](https://img.shields.io/badge/react-19+-blue.svg)
-![TypeScript](https://img.shields.io/badge/typescript-5+-blue.svg)
-
-## 📋 Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Architecture](#architecture)
-- [Quick Start](#quick-start)
-- [Detailed Setup](#detailed-setup)
-- [API Documentation](#api-documentation)
-- [Database Schema](#database-schema)
-- [User Roles & Permissions](#user-roles--permissions)
-- [Component Structure](#component-structure)
-- [Authentication Flow](#authentication-flow)
-- [Development Workflow](#development-workflow)
-- [Deployment](#deployment)
-- [Testing](#testing)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [Roadmap](#roadmap)
-- [License](#license)
-
 ## 🎯 Overview
 
 This Project Management System provides a complete solution for managing teams, projects, and tasks in a collaborative environment. The application features role-based access control, real-time updates, and an intuitive Kanban board interface for task management.
