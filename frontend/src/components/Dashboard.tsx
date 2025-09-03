@@ -2,7 +2,6 @@ import React from 'react';
 import {
   Container,
   Typography,
-  Grid,
   Card,
   CardContent,
   Box,
@@ -50,72 +49,64 @@ export default function Dashboard() {
           Dashboard
         </Typography>
 
-        <Grid container spacing={3}>
-          <Grid item xs={12} md={4}>
-            <Card>
-              <CardContent>
-                <Typography variant="h5" component="div" gutterBottom>
-                  Welcome!
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  You are logged in as {getRoleDisplayName(user?.role || UserRole.COORDINATOR)}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+          <Card sx={{ minWidth: 275, flex: '1 1 300px' }}>
+            <CardContent>
+              <Typography variant="h5" component="div" gutterBottom>
+                Welcome!
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                You are logged in as {getRoleDisplayName(user?.role || UserRole.COORDINATOR)}
+              </Typography>
+            </CardContent>
+          </Card>
 
           {user?.role === UserRole.ADMIN && (
-            <Grid item xs={12} md={4}>
-              <Card>
-                <CardContent>
-                  <Typography variant="h5" component="div" gutterBottom>
-                    User Management
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" paragraph>
-                    Manage users and assign roles
-                  </Typography>
-                  <Button variant="contained" size="small">
-                    Manage Users
-                  </Button>
-                </CardContent>
-              </Card>
-            </Grid>
-          )}
-
-          {(user?.role === UserRole.ADMIN || user?.role === UserRole.PROJECT_MANAGER) && (
-            <Grid item xs={12} md={4}>
-              <Card>
-                <CardContent>
-                  <Typography variant="h5" component="div" gutterBottom>
-                    Projects
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" paragraph>
-                    Create and manage projects
-                  </Typography>
-                  <Button variant="contained" size="small">
-                    View Projects
-                  </Button>
-                </CardContent>
-              </Card>
-            </Grid>
-          )}
-
-          <Grid item xs={12} md={4}>
-            <Card>
+            <Card sx={{ minWidth: 275, flex: '1 1 300px' }}>
               <CardContent>
                 <Typography variant="h5" component="div" gutterBottom>
-                  Tasks
+                  User Management
                 </Typography>
                 <Typography variant="body2" color="text.secondary" paragraph>
-                  View and update your tasks
+                  Manage users and assign roles
                 </Typography>
                 <Button variant="contained" size="small">
-                  View Tasks
+                  Manage Users
                 </Button>
               </CardContent>
             </Card>
-          </Grid>
-        </Grid>
+          )}
+
+          {(user?.role === UserRole.ADMIN || user?.role === UserRole.PROJECT_MANAGER) && (
+            <Card sx={{ minWidth: 275, flex: '1 1 300px' }}>
+              <CardContent>
+                <Typography variant="h5" component="div" gutterBottom>
+                  Projects
+                </Typography>
+                <Typography variant="body2" color="text.secondary" paragraph>
+                  Create and manage projects
+                </Typography>
+                <Button variant="contained" size="small">
+                  View Projects
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+
+          <Card sx={{ minWidth: 275, flex: '1 1 300px' }}>
+            <CardContent>
+              <Typography variant="h5" component="div" gutterBottom>
+                Tasks
+              </Typography>
+              <Typography variant="body2" color="text.secondary" paragraph>
+                View and update your tasks
+              </Typography>
+              <Button variant="contained" size="small">
+                View Tasks
+              </Button>
+            </CardContent>
+          </Card>
+        </Box>
 
         <Box sx={{ mt: 4 }}>
           <Typography variant="h6" gutterBottom>

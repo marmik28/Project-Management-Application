@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { gql, useMutation, useQuery } from '@apollo/client';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { User } from '../types';
 
 interface AuthContextType {
@@ -11,61 +10,52 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const LOGIN_MUTATION = gql`
-  mutation Login($email: String!, $password: String!) {
-    login(email: $email, password: $password) {
-      token
-      user {
-        id
-        email
-        username
-        role
-        createdAt
-      }
-    }
-  }
-`;
-
-const ME_QUERY = gql`
-  query Me {
-    me {
-      id
-      email
-      username
-      role
-      createdAt
-    }
-  }
-`;
-
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loginMutation] = useMutation(LOGIN_MUTATION);
-  const { data, loading } = useQuery(ME_QUERY, {
-    skip: !localStorage.getItem('authToken'),
-    errorPolicy: 'ignore'
-  });
-
-  useEffect(() => {
-    if (data?.me) {
-      setUser(data.me);
-    }
-  }, [data]);
+  const [loading, setLoading] = useState(false);
 
   const login = async (email: string, password: string): Promise<boolean> => {
+    setLoading(true);
+    
     try {
-      const { data } = await loginMutation({
-        variables: { email, password }
+      const response = await fetch('/graphql', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          query: `
+            mutation Login($email: String!, $password: String!) {
+              login(email: $email, password: $password) {
+                token
+                user {
+                  id
+                  email
+                  username
+                  role
+                  createdAt
+                }
+              }
+            }
+          `,
+          variables: { email, password }
+        }),
       });
+
+      const result = await response.json();
       
-      if (data?.login?.token) {
-        localStorage.setItem('authToken', data.login.token);
-        setUser(data.login.user);
+      if (result.data?.login?.token) {
+        localStorage.setItem('authToken', result.data.login.token);
+        setUser(result.data.login.user);
+        setLoading(false);
         return true;
       }
+      
+      setLoading(false);
       return false;
     } catch (error) {
       console.error('Login error:', error);
+      setLoading(false);
       return false;
     }
   };
